@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — To-Do App</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- Animated background orbs -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <!-- Night Mode Toggle -->
+  <button class="theme-toggle" id="themeToggle" title="Toggle Night Mode">
+    <i class="fas fa-moon" id="themeIcon"></i>
+  </button>
+
+  <!-- Main Container -->
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header glass-card">
+      <div class="header-top">
+        <div class="logo">
+          <span class="logo-icon"><i class="fas fa-bolt"></i></span>
+          <h1>TaskFlow</h1>
+        </div>
+        <div class="date-display" id="dateDisplay"></div>
+      </div>
+
+      <!-- Stats Bar -->
+      <div class="stats-bar">
+        <div class="stat-item">
+          <span class="stat-number" id="totalCount">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number pending" id="pendingCount">0</span>
+          <span class="stat-label">Pending</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number done" id="completedCount">0</span>
+          <span class="stat-label">Done</span>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-wrap">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-label" id="progressLabel">0% complete</span>
+      </div>
+    </div>
+
+    <!-- Input Section -->
+    <div class="input-section glass-card">
+      <div class="input-row">
+        <div class="input-wrapper">
+          <i class="fas fa-pen input-icon"></i>
+          <input
+            type="text"
+            id="taskInput"
+            placeholder="What needs to be done today?"
+            maxlength="120"
+            autocomplete="off"
+          />
+          <span class="char-count" id="charCount">0/120</span>
+        </div>
+        <button class="add-btn" id="addBtn">
+          <i class="fas fa-plus"></i>
+          <span>Add</span>
+        </button>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="filter-tabs">
+        <button class="tab active" data-filter="all">
+          <i class="fas fa-list"></i> All
+        </button>
+        <button class="tab" data-filter="pending">
+          <i class="fas fa-clock"></i> Pending
+        </button>
+        <button class="tab" data-filter="completed">
+          <i class="fas fa-check-circle"></i> Completed
+        </button>
+      </div>
+    </div>
+
+    <!-- Task List -->
+    <div class="task-list-wrapper">
+      <ul class="task-list" id="taskList"></ul>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">
+          <i class="fas fa-clipboard-list"></i>
+        </div>
+        <h3>No tasks here!</h3>
+        <p>Add a task above to get started.</p>
+      </div>
+    </div>
+
+    <!-- Footer Actions -->
+    <div class="footer-actions glass-card" id="footerActions" style="display:none;">
+      <span class="footer-info" id="footerInfo"></span>
+      <button class="clear-btn" id="clearCompleted">
+        <i class="fas fa-trash-alt"></i> Clear Completed
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <i class="fas fa-check-circle toast-icon"></i>
+    <span id="toastMsg"></span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
